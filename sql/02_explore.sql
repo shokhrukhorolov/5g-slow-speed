@@ -6,7 +6,7 @@ ORDER BY app, mobility;
 
 -- Q2. Share of rows per network type
 
-SELECT networkmode, count(*) AS n_rows
+SELECT networkmode, count(*) AS n_rows,
        round(100.0 * count(*) / sum(count(*)) OVER (), 1) AS pct
 FROM measurements_raw
 GROUP BY networkmode
