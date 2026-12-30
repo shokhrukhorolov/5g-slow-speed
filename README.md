@@ -24,6 +24,17 @@ Can a phone's radio measurements tell us that its download speed will drop below
 3. `scripts/chart.py` draws the chart
 4. `scripts/model.py` trains and tests the models. Each recording is either in train or in test, never in both.
 
+## Ask the data in plain English
+`scripts/ask.py` lets you ask a question in normal English. An LLM (Claude) writes the SQL, Python checks that it only reads data, and PostgreSQL runs it in a read-only transaction. If the query fails, the error goes back to the LLM once so it can fix it.
+
+```
+pip install anthropic "psycopg[binary]"
+export ANTHROPIC_API_KEY=...
+python scripts/ask.py "Which recording had the lowest average download speed?"
+```
+
+`scripts/eval_ask.py` checks it on 8 questions where I wrote the correct SQL by hand, and prints how many it got right.
+
 ## Limits
 - Only 21 download recordings from one Irish operator, so results may differ on other networks.
 - At the default threshold the model gives fewer false alarms than the baseline, but also misses more slow moments.
